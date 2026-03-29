@@ -98,6 +98,12 @@ func validate(o options) error {
 	return nil
 }
 
+func help() {
+	fmt.Fprintf(os.Stderr, "Usage: %s [options]\n", os.Args[0])
+	fmt.Fprintln(os.Stderr, "Options:")
+	flag.PrintDefaults()
+}
+
 func main() {
 	o := parseFlags()
 	if err := validate(o); err != nil {
@@ -105,6 +111,12 @@ func main() {
 		flag.Usage()
 		os.Exit(2)
 	}
+
+	if len(os.Args) == 1 {
+		help()
+		os.Exit(0)
+	}
+
 	if o.Threads <= 0 {
 		o.Threads = runtime.NumCPU()
 	}
