@@ -1,6 +1,6 @@
 # dlx-noise
 
-2D noise image generator (PNG) with normal-map output as the current priority (normal maps first).
+2D noise image generator (PNG) with normal-map output as the current priority (normal maps first). Allows generation of seamless noise textures
 
 ## Build / Run
 
